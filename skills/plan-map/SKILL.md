@@ -26,7 +26,7 @@ If the plan is a straight line of five steps or fewer, it has no shape worth dra
 
 ## What the Map Must Answer
 
-Six questions, on its own. Each has a place in the template. If any of them sends the reader to the document, the map is not finished.
+Every question in this table, on its own. Each has a place in the template. If any of them sends the reader to the document, the map is not finished.
 
 | Question | Where it goes |
 |---|---|
