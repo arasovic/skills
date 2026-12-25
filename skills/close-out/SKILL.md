@@ -1,6 +1,6 @@
 ---
 name: close-out
-description: Use when the user asks whether anything is left to do in this session ("bir şey kaldı mı", "buradaki işler bitti mi") or wants to close it ("kapatalım", "toparlayalım"). Asking whether one build, deploy, or job has finished is a status check and does not need this skill.
+description: Use when the user asks in any language whether anything is left to do in this session ("anything left?", "are we done here?") or wants to close it ("let's wrap up"). Asking whether one build, deploy, or job has finished is a status check and does not need this skill.
 user-invocable: true
 ---
 

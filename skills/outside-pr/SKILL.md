@@ -1,6 +1,6 @@
 ---
 name: outside-pr
-description: Use when someone else has opened a pull request on a repository the user maintains and it needs a look, an answer, changes, or a merge ("biri PR açmış", "dışarıdan gelen PR"), or when such a pull request turns up for an issue you are already working on. The user's own pull requests and dependency bots do not need this skill.
+description: Use when someone else has opened a pull request on a repository the user maintains and it needs a look, an answer, changes, or a merge ("someone opened a PR", in any language), or when such a pull request turns up for an issue you are already working on. The user's own pull requests and dependency bots do not need this skill.
 user-invocable: true
 ---
 

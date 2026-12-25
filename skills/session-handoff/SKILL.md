@@ -1,6 +1,6 @@
 ---
 name: session-handoff
-description: Use when the user asks for a handoff or continuation prompt ("handoff ver", "devam promptu ver"), when the current work must continue in a new session ("yeni session'da devam edelim"), or when the context window is running low ("context doldu").
+description: Use when the user asks in any language for a handoff or continuation prompt ("give me a handoff"), when the current work must continue in a new session ("let's continue in a new session"), or when the context window is running low or the user says it is full.
 user-invocable: true
 ---
 

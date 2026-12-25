@@ -1,6 +1,6 @@
 ---
 name: no-jargon
-description: Use when reporting findings, progress, or asking for approval to someone who owns the product but does not read the code, when the reader says the explanation is too technical or asks what a term means, or when the user invokes /no-jargon.
+description: Use when the reader, in any language, did not understand your last answer, finds it too technical, asks you to explain it again or more simply, or asks what it or a term in it means. Also use when reporting findings, progress, or asking for approval to someone who owns the product but does not read the code, or when the user invokes /no-jargon.
 user-invocable: true
 ---
 
