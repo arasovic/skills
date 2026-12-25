@@ -29,6 +29,9 @@ name: Register on skills.sh
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   register:
     runs-on: ubuntu-latest
@@ -36,5 +39,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npx -y skills@latest add "https://github.com/${{ github.repository }}" --all
+      # When GitHub does not confirm that the repository is public, the CLI
+      # registers nothing and still exits 0. The usual cause is the anonymous
+      # rate limit on shared runners. With a token the CLI can ask again.
+      - name: Register skills
         working-directory: ${{ runner.temp }}
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          npx -y skills@latest add "https://github.com/${{ github.repository }}" --all 2>&1 | tee register.log
+          if grep -q SKILLS_AUDIT_SKIPPED register.log; then
+            echo "::error::GitHub did not confirm that the repository is public, so nothing was registered. Run the workflow again."
+            exit 1
+          fi
