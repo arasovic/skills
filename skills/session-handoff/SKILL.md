@@ -1,6 +1,6 @@
 ---
 name: session-handoff
-description: Use when the user asks for a handoff or continuation prompt, when work must continue in a new session, or when the context window is running low.
+description: Use when the user asks for a handoff or continuation prompt ("handoff ver", "devam promptu ver"), when the current work must continue in a new session ("yeni session'da devam edelim"), or when the context window is running low ("context doldu").
 user-invocable: true
 ---
 
@@ -29,6 +29,7 @@ Before producing the handoff:
    - **Completed**: What has been done so far (files created, modified, deleted; commands run; decisions made)
    - **Current state**: Where things stand right now (what's working, what's broken, what's mid-progress)
    - **Decisions & findings**: Important architectural decisions, rejected alternatives, discovered constraints
+   - **Rules**: The user's and the project's standing rules that apply to the remaining work
    - **Next steps**: What remains to be done, in priority order
    - **Blockers**: Any unresolved issues, questions, or dependencies
 
@@ -40,7 +41,7 @@ The generated prompt MUST follow this exact structure:
 
 ```markdown
 ## Context
-[Include the project name, repo path, tech stack, original goal, and other context needed to continue. Skip this section only when no project context applies.]
+[Include the project name, absolute repo path, tech stack, original goal, and other context needed to continue. Skip this section only when no project context applies.]
 
 ## What Was Done
 [Bulleted list of completed work with specific file paths and line numbers where relevant]
@@ -50,6 +51,9 @@ The generated prompt MUST follow this exact structure:
 
 ## Key Decisions
 [Important decisions made during this session and WHY, rejected alternatives]
+
+## Rules to Follow
+[The standing rules that apply to the next steps, such as branch policy, required checks, or approvals the user wants to give. Copy each one in full from what the user said or a project file states, and add none of your own. A new session may not open those files. Skip this section if none apply.]
 
 ## Next Steps
 [Ordered list of remaining work, most important first]
