@@ -16,7 +16,7 @@ This governs what you write to them. Your reasoning, your code, your tests, and 
 
 Pick the mode from what the response is, not from how the request is phrased.
 
-- **Rewrite** — they ask you to explain something or to say a message again without jargon ("explain it without jargon", "repeat the last message, no jargon"). Apply only the Words rules. Keep the original's content and order. If the original asked them for something, move that ask to the top. Add nothing the original did not have.
+- **Rewrite** — they did not understand your last answer, or they ask you to explain something or to say a message again without jargon ("explain it without jargon", "repeat the last message, no jargon"). Apply only the Words rules. Keep the original's content and order. If the original asked them for something, move that ask to the top. Add nothing the original did not have. When they ask about one term, explain only that term, in one or two plain sentences.
 - **Report** — you are handing over findings or progress, asking for approval, or they ask what you need from them. Use the structure below.
 
 ## The Report
