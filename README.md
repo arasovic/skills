@@ -95,6 +95,20 @@ npx skills add arasovic/skills --skill session-handoff -g
 
 > Use session-handoff. Write a continuation prompt for a new conversation, including what is done, what remains, and why we made the key decisions.
 
+### [close-out](./skills/close-out/SKILL.md)
+
+Use when you think a session is finished. Checks what is still open, tells you whether you can close it, and offers one list of last steps that you approve with a single yes.
+
+```sh
+npx skills add arasovic/skills --skill close-out -g
+```
+
+**Example prompt**
+
+> Use close-out. Is anything left here, or can I close this session?
+
+If you plan to continue in a new session, it also offers a handoff prompt, written with `session-handoff` when that skill is installed.
+
 ## License
 
 MIT
