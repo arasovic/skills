@@ -109,6 +109,18 @@ npx skills add arasovic/skills --skill close-out -g
 
 If you plan to continue in a new session, it also offers a handoff prompt, written with `session-handoff` when that skill is installed.
 
+### [outside-pr](./skills/outside-pr/SKILL.md)
+
+Use when someone else opens a pull request on your repository. Checks the change, adds what is missing on the contributor's branch, and merges it under their name. Shows you the diff and the comment before anything leaves your machine.
+
+```sh
+npx skills add arasovic/skills --skill outside-pr -g
+```
+
+**Example prompt**
+
+> Use outside-pr. Someone opened a pull request. Take a look and tell me what you suggest.
+
 ## License
 
 MIT
