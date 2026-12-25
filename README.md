@@ -45,6 +45,20 @@ npx skills add arasovic/skills --skill no-jargon -g
 
 Stays active until you say `stop no-jargon` or `normal mode`.
 
+### [draft-as-me](./skills/draft-as-me/SKILL.md)
+
+Use when a message goes to someone else under your name. Drafts replies, comments, emails, and posts that sound like you, adds a translation when the draft is in another language, and waits for your approval before sending.
+
+```sh
+npx skills add arasovic/skills --skill draft-as-me -g
+```
+
+**Example prompt**
+
+> Use draft-as-me. Reply to this comment. We will fix it ourselves, but I need a screenshot from them first.
+
+To set your own rules, write them in `~/.config/draft-as-me/voice.md`. Tone per recipient, phrases you avoid, and messages you liked all help.
+
 ### [zoom-out](./skills/zoom-out/SKILL.md)
 
 Use when the agent gets stuck in implementation details or follows a narrow approach. Reassesses the goal, assumptions, and wider context, then recommends continuing or changing direction. Works for coding, planning, research, and decisions.
