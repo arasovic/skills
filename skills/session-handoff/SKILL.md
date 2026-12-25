@@ -21,45 +21,31 @@ Before producing the handoff:
 - Scan the completed handoff once more for sensitive values
 - If a real credential appeared in the source material, note that it was redacted and recommend rotation without repeating it
 
-## Process
-
-1. Extract only the continuation-relevant state from the conversation:
-   - **Project**: Which project/repo is being worked on, key file paths
-   - **Task**: What was the original goal/request
-   - **Completed**: What has been done so far (files created, modified, deleted; commands run; decisions made)
-   - **Current state**: Where things stand right now (what's working, what's broken, what's mid-progress)
-   - **Decisions & findings**: Important architectural decisions, rejected alternatives, discovered constraints
-   - **Rules**: The user's and the project's standing rules that apply to the remaining work
-   - **Next steps**: What remains to be done, in priority order
-   - **Blockers**: Any unresolved issues, questions, or dependencies
-
-2. Output the prompt inside a single fenced code block (```markdown) so the user can copy it easily.
-
 ## Output Format
 
-The generated prompt MUST follow this exact structure:
+Output the prompt inside a single fenced code block (```markdown) so the user can copy it easily. It MUST follow this exact structure:
 
 ```markdown
 ## Context
 [Include the project name, absolute repo path, tech stack, original goal, and other context needed to continue. Skip this section only when no project context applies.]
 
 ## What Was Done
-[Bulleted list of completed work with specific file paths and line numbers where relevant]
+[Bulleted list of completed work: files created, modified, or deleted, with paths and line numbers, and the commands that matter]
 
 ## Current State
-[What's working, what's broken, what's in-progress — be specific]
+[What's working, what's broken, what's in progress, with function names and exact error messages]
 
 ## Key Decisions
-[Important decisions made during this session and WHY, rejected alternatives]
+[Important decisions made during this session and WHY, rejected alternatives, constraints you discovered]
 
 ## Rules to Follow
 [The standing rules that apply to the next steps, such as branch policy, required checks, or approvals the user wants to give. Copy each one in full from what the user said or a project file states, and add none of your own. A new session may not open those files. Skip this section if none apply.]
 
 ## Next Steps
-[Ordered list of remaining work, most important first]
+[Ordered list of remaining work, most important first. Each step names an action and a place, such as "implement X in Y file". Reference the project's task tracker if it has one.]
 
 ## Blockers / Open Questions
-[Any unresolved issues — skip section if none]
+[Unresolved issues, questions, or dependencies. Skip this section if none.]
 
 ## Key Files
 [List of files that are most relevant to continue the work]
@@ -67,11 +53,6 @@ The generated prompt MUST follow this exact structure:
 
 ## Rules
 
-- Be SPECIFIC — include file paths, function names, error messages, line numbers
-- Include the WHY behind decisions, not just the WHAT
-- Next steps should be actionable, not vague ("implement X in Y file" not "continue working")
-- If the project has an authoritative task tracker, reference it
-- Keep it dense but complete — someone reading only this prompt should be able to continue without any other context
+- Include only what the next session needs. Someone reading only this prompt should be able to continue without any other context
 - Match the user's language while preserving code, identifiers, commands, and technical terms as written
-- Do NOT include generic context the model already knows (framework docs, language basics)
-- Do NOT include the conversation history itself — only the distilled state
+- Leave out generic context the model already knows, such as framework docs and language basics
